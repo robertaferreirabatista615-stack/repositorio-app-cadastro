@@ -1,99 +1,164 @@
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #4ff07a 0%, #4bb664 100%);
-    margin: 0;
+
+    background: linear-gradient(135deg, #a95fa6, #4a0442, #1a0018);
+    background-size: 300% 300%;
+    animation: bgMove 12s ease infinite;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     min-height: 100vh;
-    color: #333;
+
+    color: #fff;
 }
 
+/* ANIMAÇÃO DO FUNDO */
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* TÍTULO */
 h1 {
     color: white;
-    margin-bottom: 20px;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    margin-bottom: 25px;
+    font-size: 2rem;
+    letter-spacing: 1px;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 
+/* CARD */
 .card {
-    background: rgba(255, 255, 255, 0.95);
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    width: 350px;
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.08);
+
+    padding: 35px;
+    border-radius: 25px;
+
+    box-shadow: 
+        0 20px 50px rgba(0,0,0,0.4),
+        inset 0 0 15px rgba(255,255,255,0.05);
+
+    width: 360px;
     text-align: center;
-    transition: transform 0.3s ease;
+
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* brilho passando */
+.card::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: rotate(25deg);
+    top: -100%;
+    left: -100%;
+    transition: 0.7s;
+}
+
+.card:hover::before {
+    top: 100%;
+    left: 100%;
 }
 
 .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-10px) scale(1.02);
 }
 
-.box {
-    text-align: left;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 20px;
-}
-
-.box p {
-    margin: 10px 0;
-    font-size: 14px;
-    color: #555;
-}
-
-.box strong {
-    color: #764ba2;
-    text-transform: uppercase;
-    font-size: 12px;
-    display: inline-block;
-    width: 80px;
-}
-
+/* FOTO PERFIL */
 .profilePic {
-    background: #f8f9fa;
-    padding: 15px;
-    border-radius: 12px;
     margin-bottom: 20px;
 }
 
-.profilePic p {
-    margin: 0;
-    font-size: 18px;
-    font-weight: bold;
-    color: #333;
-}
-
+/* IMAGEM */
 img {
     width: 120px;
     height: 120px;
     object-fit: cover;
-    border-radius: 50%; /* deixa redonda tipo avatar */
-    border: 4px solid #4ff07a;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    margin-bottom: 15px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    border-radius: 50%;
+    border: 4px solid transparent;
+
+    background: linear-gradient(135deg, #ff00cc, #7a00ff) border-box;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) padding-box,
+        linear-gradient(#fff 0 0);
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+
+    transition: 0.4s;
 }
 
 img:hover {
-    transform: scale(1.05);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transform: scale(1.08) rotate(2deg);
+    box-shadow: 0 15px 35px rgba(255,0,200,0.6);
 }
 
+/* NOME */
+.profilePic p {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* BOX INFO */
+.box {
+    text-align: left;
+    padding-top: 15px;
+    margin-top: 10px;
+
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+/* TEXTO */
+.box p {
+    margin: 12px 0;
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+}
+
+/* LABEL */
+.box strong {
+    color: #ff7be5;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 1px;
+    display: inline-block;
+    width: 90px;
+}
+
+/* BOTÃO */
 .btnSair {
     display: inline-block;
-    margin-top: 20px;
-    padding: 10px 25px;
-    background-color: #4ef4c5;
+    margin-top: 25px;
+    padding: 12px 28px;
+
+    background: linear-gradient(135deg, #ff00cc, #7a00ff);
     color: white;
-    text-decoration: none;
-    border-radius: 25px;
+
+    border-radius: 30px;
     font-weight: 600;
-    transition: background 0.3s ease;
+    letter-spacing: 0.5px;
+
+    transition: 0.3s;
 }
 
 .btnSair:hover {
-    background-color: #0f642e;
-    box-shadow: 0 4px 12px rgba(118, 75, 162, 0.3);
+    transform: scale(1.08);
+    box-shadow: 0 10px 25px rgba(200,0,255,0.6);
 }
